@@ -1,0 +1,89 @@
+{
+  "name": "gstin-tools",
+  "version": "1.0.0",
+  "description": "A tiny, dependency-free TypeScript library to validate and parse Indian GSTINs and work with related artefacts",
+  "keywords": [
+    "gstin",
+    "gst",
+    "india",
+    "validation",
+    "pan",
+    "typescript",
+    "tax",
+    "checksum"
+  ],
+  "author": "Naveen Bhavnani",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/naveenbhavnani/gstin-tools.git"
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    },
+    "./checksum": {
+      "types": "./dist/checksum.d.ts",
+      "import": "./dist/checksum.mjs",
+      "require": "./dist/checksum.js"
+    },
+    "./validation": {
+      "types": "./dist/validation.d.ts",
+      "import": "./dist/validation.mjs",
+      "require": "./dist/validation.js"
+    },
+    "./helpers": {
+      "types": "./dist/helpers.d.ts",
+      "import": "./dist/helpers.mjs",
+      "require": "./dist/helpers.js"
+    },
+    "./state-codes": {
+      "types": "./dist/state-codes.d.ts",
+      "import": "./dist/state-codes.mjs",
+      "require": "./dist/state-codes.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "lint": "eslint src --ext .ts,.tsx",
+    "lint:fix": "eslint src --ext .ts,.tsx --fix",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run lint && npm run typecheck && npm run test && npm run build",
+    "size": "size-limit"
+  },
+  "devDependencies": {
+    "@size-limit/preset-small-lib": "^11.0.1",
+    "@typescript-eslint/eslint-plugin": "^6.15.0",
+    "@typescript-eslint/parser": "^6.15.0",
+    "@vitest/coverage-v8": "^1.1.0",
+    "eslint": "^8.56.0",
+    "size-limit": "^11.0.1",
+    "tsup": "^8.0.1",
+    "typescript": "^5.3.3",
+    "vitest": "^1.1.0"
+  },
+  "size-limit": [
+    {
+      "path": "dist/index.js",
+      "limit": "5 KB"
+    }
+  ]
+}
