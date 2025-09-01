@@ -1,4 +1,4 @@
-import type { GstStateCode, PanType } from './types.js';
+import type { GstStateCode } from './types.js';
 import { isValidStateCode } from './state-codes.js';
 import { computeCheckDigit } from './checksum.js';
 

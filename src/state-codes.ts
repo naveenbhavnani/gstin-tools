@@ -44,8 +44,6 @@ export const GST_STATE_CODES: Record<GstStateCode, string> = {
 
 export const DEPRECATED_STATE_CODES = ['25'] as const;
 
-export function gstStateName(code: GstStateCode): string | undefined;
-export function gstStateName(code: string): string | undefined;
 export function gstStateName(code: string): string | undefined {
   return GST_STATE_CODES[code as GstStateCode];
 }

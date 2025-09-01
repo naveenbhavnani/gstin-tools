@@ -161,7 +161,7 @@ describe('state-codes', () => {
     });
 
     it('should have non-empty state names', () => {
-      Object.entries(GST_STATE_CODES).forEach(([code, name]) => {
+      Object.entries(GST_STATE_CODES).forEach(([_code, name]) => {
         expect(name).toBeTruthy();
         expect(name.length).toBeGreaterThan(0);
         expect(typeof name).toBe('string');

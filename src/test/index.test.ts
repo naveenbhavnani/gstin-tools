@@ -20,7 +20,6 @@ import {
   type ParsedGSTIN,
   type ValidateResult,
   type ValidateOptions,
-  type ValidateIssue,
   type PanValidationResult
 } from '../index.js';
 
@@ -118,15 +117,19 @@ describe('index exports', () => {
       const panType: PanType = 'C';
       
       const parsed: ParsedGSTIN = {
-        raw: '27AABCU9603R1ZP',
+        raw: '27AABCU9603R1ZN',
         stateCode: '27',
         stateName: 'Maharashtra',
         pan: 'AABCU9603R',
         panType: 'C',
         entity: '1',
         defaultZ: 'Z',
-        checkDigit: 'P'
+        checkDigit: 'N'
       };
+      
+      expect(stateCode).toBe('27');
+      expect(panType).toBe('C');
+      expect(parsed.stateCode).toBe('27');
       
       const options: ValidateOptions = {
         allowSpecialStates: true,
@@ -134,7 +137,7 @@ describe('index exports', () => {
         normalizeInput: true
       };
       
-      const result: ValidateResult = validateGSTIN('27AABCU9603R1ZP', options);
+      const result: ValidateResult = validateGSTIN('27AABCU9603R1ZN', options);
       expect(result.ok).toBe(true);
       
       const panResult: PanValidationResult = validatePAN('AABCU9603R');
